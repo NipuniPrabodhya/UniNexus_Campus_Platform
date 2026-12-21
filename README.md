@@ -108,7 +108,6 @@ Administrative interface for managing registered users, roles, and account statu
 
 ![Admin Dashboard](./screenshots/UniNexus_Admin_Dashboard.png)
 
-## System Architecture
 
 ## System Architecture
 
