@@ -110,19 +110,44 @@ Administrative interface for managing registered users, roles, and account statu
 
 ## System Architecture
 
-The application follows a client-server architecture. The React frontend communicates with the Express backend through RESTful APIs, while MongoDB provides persistent data storage.
+## System Architecture
+
+The application follows a three-tier client-server architecture, where the React frontend communicates with the Node.js and Express.js backend through RESTful APIs. MongoDB provides persistent storage for user, product, and order data.
 
 ```text
-React Frontend
-      |
-      | REST API / Axios
-      v
-Node.js + Express.js Backend
-      |
-      | Mongoose
-      v
-MongoDB Database
+┌───────────────────────────────┐
+│       Presentation Layer      │
+│    React.js, JavaScript, CSS  │
+└───────────────┬───────────────┘
+                │
+          REST API / Axios
+                │
+                ▼
+┌───────────────────────────────┐
+│       Application Layer       │
+│     Node.js + Express.js      │
+│                               │
+│  • User Authentication        │
+│  • User Management            │
+│  • Product Management         │
+│  • Cart & Order Management    │
+│  • AI Chat Integration        │
+└───────────────┬───────────────┘
+                │
+             Mongoose
+                │
+                ▼
+┌───────────────────────────────┐
+│          Data Layer           │
+│           MongoDB             │
+│                               │
+│  • Users                      │
+│  • Products                   │
+│  • Orders                     │
+└───────────────────────────────┘
 ```
+
+The architecture separates the user interface, application logic, and database operations to support maintainability and future enhancements.
 
 ## Project Structure
 
